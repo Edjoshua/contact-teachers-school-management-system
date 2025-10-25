@@ -1,11 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import Sidebar from "@/components/Sidebar";
+import TopBar from "@/components/TopBar";
+import TeachersTable from "@/components/TeachersTable";
 
 const Index = () => {
+  const [activeMenuItem, setActiveMenuItem] = useState("teachers");
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="flex h-screen bg-background overflow-hidden">
+      {/* Sidebar */}
+      <Sidebar activeItem={activeMenuItem} onItemClick={setActiveMenuItem} />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Top Bar */}
+        <TopBar />
+
+        {/* Main Content */}
+        <main className="flex-1 overflow-y-auto p-8">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-2xl font-bold text-foreground mb-6">Exams Lists</h2>
+            <TeachersTable />
+          </div>
+        </main>
       </div>
     </div>
   );
